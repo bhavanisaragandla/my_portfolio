@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavani Saragandla — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1420;
+    --ink-2:#151D2E;
+    --paper:#F6F7F9;
+    --paper-2:#FFFFFF;
+    --teal:#22A6B3;
+    --amber:#E8A33D;
+    --slate:#4A5568;
+    --slate-soft:#8A94A6;
+    --line:#E2E6EC;
+    --line-dark:#26314A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--slate);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--ink);
+    margin:0;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(1200px 600px at 80% -10%, #16324a 0%, var(--ink) 55%, var(--ink) 100%);
+    color:#EAF0F5;
+    padding:64px 24px 80px;
+  }
+  .wrap{max-width:1080px; margin:0 auto;}
+  .nav{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:56px; flex-wrap:wrap; gap:12px;
+  }
+  .nav .brand{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1rem;
+    color:#EAF0F5; letter-spacing:0.02em;
+  }
+  .nav .brand span{color:var(--teal);}
+  .nav-links{display:flex; gap:28px; font-size:0.9rem;}
+  .nav-links a{text-decoration:none; color:#B7C2D0; transition:color .2s;}
+  .nav-links a:hover{color:var(--teal);}
+
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--teal); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4vw, 3.1rem); line-height:1.12; font-weight:600; color:#F3F6F9;
+  }
+  .hero h1 em{font-style:normal; color:var(--teal);}
+  .hero p.lede{
+    margin-top:20px; font-size:1.05rem; line-height:1.65; color:#AEB9C7; max-width:46ch;
+  }
+  .hero-actions{margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.9rem;
+    padding:12px 22px; border-radius:8px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s, background .2s;
+  }
+  .btn-primary{background:var(--teal); color:#08161A;}
+  .btn-primary:hover{transform:translateY(-2px); background:#2BBCC9;}
+  .btn-ghost{border:1px solid var(--line-dark); color:#DCE4EC;}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* dashboard signature widget */
+  .panel{
+    background:var(--ink-2); border:1px solid var(--line-dark); border-radius:14px;
+    padding:22px; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .panel-head{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;
+  }
+  .panel-head .dots{display:flex; gap:6px;}
+  .panel-head .dots span{width:8px; height:8px; border-radius:50%; background:#2A3549; display:block;}
+  .panel-title{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#7C8AA0; letter-spacing:0.06em;}
+  .kpi-row{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+  .kpi{
+    background:#0F1826; border:1px solid var(--line-dark); border-radius:10px; padding:14px;
+  }
+  .kpi .num{font-family:'JetBrains Mono',monospace; font-size:1.4rem; font-weight:700; color:#F3F6F9;}
+  .kpi .label{font-size:0.72rem; color:#8794A8; margin-top:4px;}
+  .kpi .num.teal{color:var(--teal);}
+  .kpi .num.amber{color:var(--amber);}
+  .chart{
+    background:#0F1826; border:1px solid var(--line-dark); border-radius:10px; padding:16px 16px 8px;
+  }
+  .chart-label{font-size:0.72rem; color:#8794A8; margin-bottom:10px; font-family:'JetBrains Mono',monospace;}
+  .bars{display:flex; align-items:flex-end; gap:8px; height:70px;}
+  .bars .bar{
+    flex:1; background:linear-gradient(180deg, var(--teal), #14636C);
+    border-radius:3px 3px 0 0; transform:scaleY(0); transform-origin:bottom;
+    animation:grow 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .bars .bar:nth-child(2){background:linear-gradient(180deg, var(--amber), #A6712A);}
+  @keyframes grow{to{transform:scaleY(1);}}
+  @media (prefers-reduced-motion: reduce){
+    .bars .bar{animation:none; transform:scaleY(1);}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:72px 24px;}
+  .section-head{margin-bottom:40px;}
+  .section-head .eyebrow{color:var(--teal);}
+  .section-head h2{font-size:1.9rem; font-weight:600;}
+
+  /* summary */
+  .summary p{font-size:1.05rem; line-height:1.75; max-width:70ch; color:var(--slate);}
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+  .skill-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:22px;
+  }
+  .skill-card h3{font-size:1rem; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+  .skill-card h3::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--teal); display:inline-block;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; padding:6px 10px;
+    background:var(--paper); border:1px solid var(--line); border-radius:6px; color:var(--ink);
+  }
+
+  /* projects */
+  .project{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:14px;
+    padding:28px; margin-bottom:22px;
+    display:grid; grid-template-columns:auto 1fr; gap:24px;
+  }
+  .project-index{
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--slate-soft);
+    padding-top:4px; min-width:34px;
+  }
+  .project-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;}
+  .project h3{font-size:1.2rem;}
+  .project .date{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--slate-soft);}
+  .project ul{margin:14px 0 16px; padding-left:18px; line-height:1.65;}
+  .project ul li{margin-bottom:6px;}
+  .project-tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .project a.repo{
+    font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:var(--teal);
+    text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .project a.repo:hover{text-decoration:underline;}
+
+  /* education / certs */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .info-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:22px;
+  }
+  .info-card h3{font-size:1.05rem;}
+  .info-card .org{color:var(--slate-soft); font-size:0.88rem; margin-top:4px;}
+  .info-card .meta{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); margin-top:10px;}
+  .info-card p{font-size:0.92rem; line-height:1.6; margin-top:10px;}
+
+  /* footer */
+  footer{
+    background:var(--ink); color:#AEB9C7; padding:56px 24px 40px;
+  }
+  .footer-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  footer h2{color:#F3F6F9; font-size:1.6rem;}
+  .contact-links{display:flex; gap:20px; flex-wrap:wrap; margin-top:18px;}
+  .contact-links a{text-decoration:none; font-size:0.92rem; color:#B7C2D0; display:flex; align-items:center; gap:8px;}
+  .contact-links a:hover{color:var(--teal);}
+  .foot-note{font-size:0.78rem; color:#5C6879; margin-top:36px; font-family:'JetBrains Mono',monospace;}
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    .project-index{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">bhavani<span>.</span>saragandla</div>
+      <div class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Aspiring Data Analyst</span>
+        <h1>Turning messy datasets into dashboards people actually <em>act on</em>.</h1>
+        <p class="lede">B.Tech CSE student building end-to-end analytics projects — from cleaning 100,000+ row datasets to shipping Power BI dashboards that surface the KPI that matters.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="mailto:bhavanisaragandla@gmail.com">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">PORTFOLIO_OVERVIEW.pbix</span>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="num teal">100K+</div>
+            <div class="label">records cleaned &amp; analyzed</div>
+          </div>
+          <div class="kpi">
+            <div class="num amber">3</div>
+            <div class="label">Power BI dashboards shipped</div>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="chart-label">SKILL FOOTPRINT</div>
+          <div class="bars">
+            <div class="bar" style="height:55%; animation-delay:.05s;"></div>
+            <div class="bar" style="height:78%; animation-delay:.15s;"></div>
+            <div class="bar" style="height:40%; animation-delay:.25s;"></div>
+            <div class="bar" style="height:90%; animation-delay:.35s;"></div>
+            <div class="bar" style="height:62%; animation-delay:.45s;"></div>
+            <div class="bar" style="height:70%; animation-delay:.55s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="summary" class="wrap summary">
+  <div class="section-head">
+    <span class="eyebrow mono">01 / About</span>
+    <h2>Professional Summary</h2>
+  </div>
+  <p>Aspiring Data Analyst pursuing a B.Tech in Computer Science &amp; Engineering, with hands-on project experience in SQL, Python, Excel, and Power BI. I've built end-to-end analytics projects on datasets of 100,000+ records — covering data cleaning, KPI design, and dashboard development — and I'm looking for an internship or entry-level role to apply these skills to real business problems.</p>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">02 / Toolkit</span>
+    <h2>Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Languages</h3>
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Tools</h3>
+      <div class="tag-row">
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel — Pivot Tables</span>
+        <span class="tag">VLOOKUP</span>
+        <span class="tag">Power Query</span>
+        <span class="tag">Data Visualization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Core Skills</h3>
+      <div class="tag-row">
+        <span class="tag">Data Cleaning</span>
+        <span class="tag">Statistics</span>
+        <span class="tag">Statistical Modeling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">03 / Work</span>
+    <h2>Projects</h2>
+  </div>
+
+  <div class="project">
+    <div class="project-index mono">01</div>
+    <div>
+      <div class="project-head">
+        <h3>Olist E-Commerce Sales Analytics</h3>
+        <span class="date">July 2026</span>
+      </div>
+      <ul>
+        <li>Cleaned and merged 100,000+ e-commerce records across multiple tables, resolving inconsistencies to ensure reliable analysis.</li>
+        <li>Wrote SQL queries to analyze customer and product trends, surfacing patterns used to inform sales forecasting.</li>
+        <li>Designed KPIs and built interactive Power BI dashboards covering sales, product, and customer performance.</li>
+        <li>Presented insights that supported more accurate sales forecasting for stakeholders.</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Data Cleaning</span>
+      </div>
+      <a class="repo" href="https://github.com/bhavanisaragandla/olist-ecommerce-sales-analytics" target="_blank" rel="noopener">↗ github.com/bhavanisaragandla/olist-ecommerce-sales-analytics</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-index mono">02</div>
+    <div>
+      <div class="project-head">
+        <h3>Customer Shopping Behaviour Analysis</h3>
+        <span class="date">July 2026</span>
+      </div>
+      <ul>
+        <li>Segmented customers by purchase frequency and value to identify high-priority customer groups.</li>
+        <li>Built dashboards visualizing sales trends for executive-level reporting and decision-making.</li>
+        <li>Recommended data-backed strategies aimed at improving customer retention and revenue growth.</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tag">Power BI</span><span class="tag">Segmentation</span><span class="tag">Excel</span>
+      </div>
+      <a class="repo" href="https://github.com/bhavanisaragandla/customer_shopping_behaviour_analysis" target="_blank" rel="noopener">↗ github.com/bhavanisaragandla/customer_shopping_behaviour_analysis</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-index mono">03</div>
+    <div>
+      <div class="project-head">
+        <h3>HR Analytics Dashboard</h3>
+        <span class="date">July 2026</span>
+      </div>
+      <ul>
+        <li>Conducted attrition analysis on employee data to identify key drivers of turnover.</li>
+        <li>Developed KPIs for HR performance tracking, including headcount, attrition rate, and tenure trends.</li>
+        <li>Built interactive Power BI dashboards using clustered column charts, bar charts, and combo box controls to visualize workforce metrics.</li>
+        <li>Delivered actionable HR insights using Power BI's data analysis add-in for deeper trend exploration.</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tag">Power BI</span><span class="tag">HR Analytics</span><span class="tag">KPI Design</span>
+      </div>
+      <a class="repo" href="https://github.com/bhavanisaragandla/HR_analytics_project" target="_blank" rel="noopener">↗ github.com/bhavanisaragandla/HR_analytics_project</a>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">04 / Background</span>
+    <h2>Education &amp; Certifications</h2>
+  </div>
+  <div class="two-col">
+    <div class="info-card">
+      <h3>B.Tech, Computer Science &amp; Engineering</h3>
+      <div class="org">Sri Venkateshwara College of Engineering, Suryapet, India</div>
+      <div class="meta">August 2024 — June 2028</div>
+    </div>
+    <div class="info-card">
+      <h3>Senior Secondary (XII)</h3>
+      <div class="org">Bhavitha Junior College, Suryapet, India</div>
+      <div class="meta">2024 · 8.95%</div>
+    </div>
+    <div class="info-card">
+      <h3>AI Engineer — Certification</h3>
+      <div class="org">Datamites, Online</div>
+      <div class="meta">June 2026 — Present</div>
+      <p>Pursuing certification covering AI/ML fundamentals and Python-based applied problem solving.</p>
+    </div>
+    <div class="info-card">
+      <h3>OpenAI × NxtWave Buildathon</h3>
+      <div class="org">Extra-curricular</div>
+      <p>Collaborated with peers to design solutions to real-world challenges under competitive, time-boxed conditions.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Let's work together.</h2>
+      <div class="contact-links">
+        <a href="mailto:bhavanisaragandla@gmail.com">✉ bhavanisaragandla@gmail.com</a>
+        <a href="tel:+917780593782">☎ +91 7780593782</a>
+        <a href="https://www.linkedin.com/in/bhavani-saragandla-5b3221357" target="_blank" rel="noopener">in LinkedIn</a>
+        <a href="https://github.com/bhavanisaragandla" target="_blank" rel="noopener">⌥ GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-note">© 2026 Bhavani Saragandla — Built with SQL, Python, Power BI &amp; curiosity.</div>
+</footer>
+
+</body>
+</html>
